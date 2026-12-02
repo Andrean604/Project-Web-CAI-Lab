@@ -43,6 +43,10 @@ async function request(path, { method = "GET", headers = {}, body } = {}) {
     if (!res.ok) {
         const message =
             (data && (data.message || data.error)) || `Permintaan gagal (${res.status})`;
+        // Token kedaluwarsa / tidak cocok dengan backend ini: beri petunjuk jelas
+        if ((res.status === 401 || res.status === 403) && token && /token/i.test(message)) {
+            throw new ApiError("Sesi login tidak valid atau sudah kedaluwarsa. Silakan Logout lalu Login lagi.", res.status);
+        }
         throw new ApiError(message, res.status);
     }
 
