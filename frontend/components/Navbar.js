@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import ThemeToggle from "@/components/ThemeToggle";
+import Logo from "@/components/Logo";
 import { useAuth } from "@/components/AuthProvider";
 
 export default function Navbar() {
@@ -14,6 +15,7 @@ export default function Navbar() {
     const navLinks = [
         { href: "/", label: "Home", exact: true },
         { href: "/products", label: "Products", exact: false },
+        { href: "/research", label: "Research", exact: false },
         { href: "/about", label: "About", exact: true },
         { href: "/competitions", label: "Competitions", exact: false },
     ];
@@ -36,11 +38,9 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 {/* Brand */}
                 <Link href="/" className="ds-press flex items-center gap-2.5 rounded-xl">
-                    <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-mono font-black text-sm shadow-md">
-                        AI
-                    </div>
+                    <Logo className="w-9 h-9" />
                     <span translate="no" className="font-bold text-[var(--ds-text)] tracking-tight text-base sm:text-lg">
-                        Computing & <span className="text-[var(--ds-accent)]">AI Lab</span>
+                        Beemind <span className="text-[var(--ds-accent)]">Lab</span>
                     </span>
                 </Link>
 
@@ -54,11 +54,10 @@ export default function Navbar() {
                                     key={link.href}
                                     href={link.href}
                                     aria-current={active ? "page" : undefined}
-                                    className={`relative h-16 px-3 inline-flex items-center rounded-lg focus-visible:-outline-offset-4 transition-colors ${
-                                        active
-                                            ? "text-[var(--ds-accent)] font-semibold"
-                                            : "text-[var(--ds-text-muted)] hover:text-[var(--ds-text)]"
-                                    }`}
+                                    className={`relative h-16 px-3 inline-flex items-center rounded-lg focus-visible:-outline-offset-4 transition-colors ${active
+                                        ? "text-[var(--ds-accent)] font-semibold"
+                                        : "text-[var(--ds-text-muted)] hover:text-[var(--ds-text)]"
+                                        }`}
                                 >
                                     {link.label}
                                     {active && (
@@ -77,11 +76,10 @@ export default function Navbar() {
                     {ready && role ? (
                         <div className="hidden sm:flex items-center gap-2">
                             <span
-                                className={`px-2.5 py-1 rounded-lg text-xs font-medium capitalize border ${
-                                    role === "admin"
-                                        ? "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/50"
-                                        : "bg-[var(--ds-surface-muted)] text-[var(--ds-text-muted)] border-[var(--ds-border)]"
-                                }`}
+                                className={`px-2.5 py-1 rounded-lg text-xs font-medium capitalize border ${role === "admin"
+                                    ? "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/50"
+                                    : "bg-[var(--ds-surface-muted)] text-[var(--ds-text-muted)] border-[var(--ds-border)]"
+                                    }`}
                             >
                                 {role}
                             </span>
@@ -143,11 +141,10 @@ export default function Navbar() {
                                 href={link.href}
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 aria-current={active ? "page" : undefined}
-                                className={`flex items-center min-h-[44px] px-3 rounded-xl text-sm font-medium transition-colors ${
-                                    active
-                                        ? "bg-[var(--ds-surface-muted)] text-[var(--ds-accent)] font-semibold"
-                                        : "text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)]"
-                                }`}
+                                className={`flex items-center min-h-[44px] px-3 rounded-xl text-sm font-medium transition-colors ${active
+                                    ? "bg-[var(--ds-surface-muted)] text-[var(--ds-accent)] font-semibold"
+                                    : "text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)]"
+                                    }`}
                             >
                                 {link.label}
                             </Link>
