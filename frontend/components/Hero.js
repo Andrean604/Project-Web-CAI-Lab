@@ -10,12 +10,15 @@ export default function Hero({ featured }) {
                 {/* Teks */}
                 <div className="ds-enter space-y-6">
                     <h1 className="ds-heading text-4xl sm:text-6xl font-bold text-[var(--ds-text)]">
-                        Computing & Artificial Intelligence
+                        <span translate="no">Beemind Lab</span>
+                        <span className="block text-[var(--ds-text-muted)] font-semibold text-2xl sm:text-3xl mt-3">
+                            Computing & Artificial Intelligence
+                        </span>
                     </h1>
 
                     <p className="ds-prose text-lg text-[var(--ds-text-muted)] leading-relaxed">
                         A catalog of tech products, intelligent systems, and applied research developed through
-                        collaboration between Faculty and Students at the Computing & AI Lab.
+                        collaboration between Faculty and Students at the Beemind Lab.
                     </p>
 
                     <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -30,6 +33,12 @@ export default function Hero({ featured }) {
                             className="ds-press inline-flex items-center justify-center min-h-[44px] px-6 rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] text-[var(--ds-text)] hover:bg-[var(--ds-surface-muted)] font-semibold text-sm transition-colors"
                         >
                             About the Lab
+                        </Link>
+                        <Link
+                            href="/research"
+                            className="ds-press inline-flex items-center justify-center min-h-[44px] px-4 text-[var(--ds-accent)] font-semibold text-sm hover:underline underline-offset-4"
+                        >
+                            Browse Research
                         </Link>
                     </div>
                 </div>
