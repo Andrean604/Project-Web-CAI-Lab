@@ -181,7 +181,7 @@ router.post('/:id/photos', authenticateToken, authorizeRoles('ADMIN'), (req, res
     if (err) return res.status(400).json({ message: err.message });
 
     const files = req.files || [];
-    const cleanup = () => files.forEach((f) => removeUploadedFile(`/uploads/${f.filename}`));
+    const cleanup = () => files.forEach((f) => removeUploadedFile(f.url));
     if (files.length === 0) return res.status(400).json({ message: 'At least one photo is required' });
 
     try {
@@ -197,7 +197,7 @@ router.post('/:id/photos', authenticateToken, authorizeRoles('ADMIN'), (req, res
       const created = await prisma.$transaction(
         files.map((f) =>
           prisma.competitionPhoto.create({
-            data: { url: `/uploads/${f.filename}`, competitionId: req.params.id },
+            data: { url: f.url, competitionId: req.params.id },
           })
         )
       );
