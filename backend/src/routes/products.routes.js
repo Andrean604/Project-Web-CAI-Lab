@@ -152,7 +152,7 @@ router.post('/:id/screenshots', authenticateToken, authorizeRoles('ADMIN'), (req
     if (err) return res.status(400).json({ message: err.message });
 
     const files = req.files || [];
-    const cleanup = () => files.forEach((f) => removeUploadedFile(`/uploads/${f.filename}`));
+    const cleanup = () => files.forEach((f) => removeUploadedFile(f.url));
     if (files.length === 0) return res.status(400).json({ message: 'At least one screenshot is required' });
 
     try {
@@ -168,7 +168,7 @@ router.post('/:id/screenshots', authenticateToken, authorizeRoles('ADMIN'), (req
       const created = await prisma.$transaction(
         files.map((f) =>
           prisma.productScreenshot.create({
-            data: { url: `/uploads/${f.filename}`, productId: req.params.id },
+            data: { url: f.url, productId: req.params.id },
           })
         )
       );
